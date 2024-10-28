@@ -56,21 +56,23 @@ python main.py
 
 ## 💻 环境要求
 
-- Python 3.8+
-- PyTorch
-- CUDA支持（可选，用于GPU加速）
+- Python 3.9+
+- PyTorch 2.4.1
+- CUDA支持（推荐用于GPU加速）
 - 8GB+ RAM
-- 足够的存储空间
 
 ## 📝 依赖列表
 
+主要依赖包版本：
 ```
-torch>=2.0.0
-opencv-python>=4.8.0
-numpy>=1.24.0
-Pillow>=10.0.0
-gradio>=4.0.0
+torch==2.4.1
+torchvision==0.19.1
+opencv-python==4.10.0.84
+numpy==1.26.4
+gradio==5.4.0
 ```
+
+完整依赖清单请参考 `requirements.txt`
 
 ## 🔍 示例
 放置处理前后的示例图片
