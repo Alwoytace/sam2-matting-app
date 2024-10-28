@@ -1,23 +1,4 @@
-# SAM2 智能抠图工具
-
-## 💻 环境要求
-
-- Python 3.9+ 
-- PyTorch 2.0.1+
-- CUDA 11.7+ (推荐用于GPU加速)
-- 8GB+ RAM
-
-## 📝 依赖列表
-
-```
-torch>=2.0.1
-torchvision>=0.15.2
-opencv-python>=4.7.0
-numpy>=1.24.3
-Pillow>=9.5.0
-gradio>=3.35.2
-
-
+# 基于SAM2的抠图应用
 
 基于Meta最新发布的SAM2（Segment Anything Model 2）模型开发的智能抠图应用。该工具提供简单直观的交互界面，只需点击目标区域即可实现精确的图像分割和背景去除。
 
