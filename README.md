@@ -1,37 +1,104 @@
-# 基于SAM2的抠图应用
+# SAM2 智能抠图工具
 
-#### 介绍
-这是一个基于Meta最新发布的SAM2（Segment Anything Model 2）模型开发的智能抠图应用。该项目利用SAM2强大的图像分割能力，结合Gradio框架，实现了简单易用的交互式图像分割功能。
+[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
+[![Pytorch](https://img.shields.io/badge/pytorch-stable-blue)](https://pytorch.org/)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-#### 软件架构
-软件架构说明
+基于Meta最新发布的SAM2（Segment Anything Model 2）模型开发的智能抠图应用。该工具提供简单直观的交互界面，只需点击目标区域即可实现精确的图像分割和背景去除。
 
+## ✨ 功能特点
 
-#### 安装教程
+- 🎯 支持点击交互的智能选区
+- 🖼️ 自动导出透明背景的PNG结果
+- 🚀 支持GPU加速处理
+- 👆 支持多点选择提升精度
+- 🔄 批量处理多张图片
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+## 🛠️ 安装步骤
 
-#### 使用说明
+1. 克隆项目
+```bash
+git clone https://github.com/your-username/sam2-matting.git
+cd sam2-matting
+```
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+2. 安装依赖
+```bash
+pip install -r requirements.txt
+```
 
-#### 参与贡献
+3. 下载SAM2模型
+```bash
+mkdir -p segment-anything-2/checkpoints
+# 下载sam2.1_hiera_tiny.pt到checkpoints目录
+```
 
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
+## 📦 项目结构
+```
+sam2-matting/
+├── main.py               # 主程序入口
+├── requirements.txt      # 项目依赖
+├── output/              # 输出结果目录
+└── segment-anything-2/  # SAM2模型目录
+    └── checkpoints/     # 模型权重文件
+```
 
+## 🚀 使用说明
 
-#### 特技
+1. 启动应用
+```bash
+python main.py
+```
 
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+2. 打开浏览器访问 `http://127.0.0.1:7860`
+
+3. 操作流程：
+   - 上传需要处理的图片
+   - 点击图片上要分割的目标位置（可多次点击）
+   - 点击"开始分割"按钮
+   - 结果自动保存在output目录
+
+## 💻 环境要求
+
+- Python 3.8+
+- PyTorch
+- CUDA支持（可选，用于GPU加速）
+- 8GB+ RAM
+- 足够的存储空间
+
+## 📝 依赖列表
+
+```
+torch>=2.0.0
+opencv-python>=4.8.0
+numpy>=1.24.0
+Pillow>=10.0.0
+gradio>=4.0.0
+```
+
+## 🔍 示例
+放置处理前后的示例图片
+
+## 📚 参考资源
+
+- [SAM2官方仓库](https://github.com/facebookresearch/sam2)
+- [SAM2技术解析](https://mp.weixin.qq.com/s/SB9ZdyIT337a6KK0ndPVuw)
+
+## 📌 注意事项
+
+- 首次运行需要下载模型文件
+- GPU版本能显著提升处理速度
+- 建议使用较新版本的Python和PyTorch
+- 确保有足够的存储空间保存结果
+
+## 📄 开源协议
+
+本项目采用 [MIT](LICENSE) 协议开源。
+
+## 🤝 贡献指南
+
+欢迎提交问题和改进建议！提交PR前请确保：
+
+1. 更新测试用例
+2. 更新相关文档
+3. 遵循现有代码风格
