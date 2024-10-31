@@ -14,7 +14,7 @@
 
 1. 克隆项目
 ```bash
-git clone https://github.com/your-username/sam2-matting.git
+git clone https://github.com/Alwoytace/sam2-matting.git
 cd sam2-matting
 ```
 
