@@ -1,102 +1,71 @@
-# 基于SAM2的抠图应用
+# SAM2 Matting App ✂️
 
-基于Meta最新发布的SAM2（Segment Anything Model 2）模型开发的智能抠图应用。该工具提供简单直观的交互界面，只需点击目标区域即可实现精确的图像分割和背景去除。
+**English | [简体中文](README.zh-CN.md)**
 
-## ✨ 功能特点
+> Click-to-segment image matting built on Meta's **SAM2 (Segment Anything Model 2)**. Upload an image, click the object you want, and get a cut-out with a transparent background, saved as PNG.
 
-- 🎯 支持点击交互的智能选区
-- 🖼️ 自动导出透明背景的PNG结果
-- 🚀 支持GPU加速处理
-- 👆 支持多点选择提升精度
-- 🔄 批量处理多张图片
+## Features
 
-## 🛠️ 安装步骤
+- 👆 **Point prompts**: click once or several times on the object; more clicks give a more precise mask
+- 🖼️ **Transparent PNG output**: the mask becomes the alpha channel, saved automatically to `output/`
+- ↩️ **Undo clicks**: clear all points and pick again
+- 🚀 **GPU acceleration**: uses CUDA when available, otherwise runs on CPU
+- 🪶 **Lightweight model**: uses the `sam2.1_hiera_tiny` checkpoint by default
 
-1. 克隆项目
+## Examples
+
+Results from `output/` (transparent background):
+
+| | | |
+|---|---|---|
+| ![](output/segment_result_20241028_010103.png) | ![](output/segment_result_20241028_010123.png) | ![](output/segment_result_20241028_011124.png) |
+
+## Quick start
+
+Requirements: Python 3.10+, PyTorch 2.4 (a CUDA GPU is recommended).
+
 ```bash
-git clone https://github.com/Alwoytace/sam2-matting.git
-cd sam2-matting
-```
+git clone https://github.com/Alwoytace/sam2-matting-app.git
+cd sam2-matting-app
 
-2. 安装依赖
-```bash
 pip install -r requirements.txt
+pip install -e ./segment-anything-2   # installs SAM2 and its dependencies
+
+# download the SAM2.1 tiny checkpoint
+cd segment-anything-2/checkpoints
+wget https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_tiny.pt
+cd ../..
 ```
 
-3. 下载SAM2模型
-```bash
-mkdir -p segment-anything-2/checkpoints
-# 下载sam2.1_hiera_tiny.pt到checkpoints目录
-```
+(Or run `bash download_ckpts.sh` inside `checkpoints/` to download all SAM2.1 checkpoints.)
 
-## 📦 项目结构
-```
-sam2-matting/
-├── main.py               # 主程序入口
-├── requirements.txt      # 项目依赖
-├── output/              # 输出结果目录
-└── segment-anything-2/  # SAM2模型目录
-    └── checkpoints/     # 模型权重文件
-```
-
-## 🚀 使用说明
-
-1. 启动应用
 ```bash
 python main.py
 ```
 
-2. 打开浏览器访问 `http://127.0.0.1:7860`
+Then open `http://127.0.0.1:7860`. The app also creates a temporary public Gradio link (`share=True`); set `share=False` in `main.py` to turn it off.
 
-3. 操作流程：
-   - 上传需要处理的图片
-   - 点击图片上要分割的目标位置（可多次点击）
-   - 点击"开始分割"按钮
-   - 结果自动保存在output目录
+## How to use
 
-## 💻 环境要求
+1. Upload an image.
+2. Click on the object you want to cut out (you can click several points). Clicked points are shown in green on the right.
+3. Clicked the wrong place? Press **清除点击** (Clear clicks).
+4. Press **开始分割** (Segment). The cut-out appears on the right and is saved to `output/segment_result_<time>.png`.
 
-- Python 3.9+
-- PyTorch 2.4.1
-- CUDA支持（推荐用于GPU加速）
-- 8GB+ RAM
+## Project structure
 
-## 📝 依赖列表
-
-主要依赖包版本：
 ```
-torch==2.4.1
-torchvision==0.19.1
-opencv-python==4.10.0.84
-numpy==1.26.4
-gradio==5.4.0
+├── main.py                 # Gradio app: point prompts → SAM2 → transparent PNG
+├── requirements.txt
+├── output/                 # saved results
+└── segment-anything-2/     # SAM2 source code (Meta, Apache-2.0)
+    └── checkpoints/        # model weights (downloaded separately)
 ```
 
-完整依赖清单请参考 `requirements.txt`
+## References
 
-## 🔍 示例
-放置处理前后的示例图片
+- [SAM2 official repository](https://github.com/facebookresearch/sam2)
 
-## 📚 参考资源
+## License
 
-- [SAM2官方仓库](https://github.com/facebookresearch/sam2)
-- [SAM2技术解析](https://mp.weixin.qq.com/s/SB9ZdyIT337a6KK0ndPVuw)
-
-## 📌 注意事项
-
-- 首次运行需要下载模型文件
-- GPU版本能显著提升处理速度
-- 建议使用较新版本的Python和PyTorch
-- 确保有足够的存储空间保存结果
-
-## 📄 开源协议
-
-本项目采用 [MIT](LICENSE) 协议开源。
-
-## 🤝 贡献指南
-
-欢迎提交问题和改进建议！提交PR前请确保：
-
-1. 更新测试用例
-2. 更新相关文档
-3. 遵循现有代码风格
+The app code (`main.py`) is released under the [MIT](LICENSE) licence. The bundled `segment-anything-2/` directory is Meta's SAM2 and keeps its own [Apache-2.0 licence](segment-anything-2/LICENSE).
